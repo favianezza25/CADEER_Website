@@ -1,0 +1,122 @@
+/* CADEER — gaya utama. Warna: Forest #173F35, Sage #DCE8DF, Ivory #FBF8F1, White #FFFEFA, Terracotta #C66B4E */
+:root{--forest:#173F35;--sage:#DCE8DF;--ivory:#FBF8F1;--white:#FFFEFA;--terra:#C66B4E;--terra-dark:#9B4A30;--muted:#3B5A50;--line:#C5D5CA;--r:14px;--shadow:0 8px 24px rgba(23,63,53,.12);--wave-sage:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23DCE8DF' d='M0 60V28C240-6 480-6 720 22s480 32 720 6V60z'/%3E%3C/svg%3E");--wave-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23FBF8F1' d='M0 60V28C240-6 480-6 720 22s480 32 720 6V60z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font:500 1.0625rem/1.7 Manrope,"Segoe UI",system-ui,sans-serif;color:var(--forest);background:var(--ivory)}
+@media(min-width:900px){body{font-size:1.125rem}}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--forest);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--terra-dark)}
+:focus-visible{outline:3px solid var(--terra-dark);outline-offset:3px;border-radius:4px}
+#site-header,#site-footer{display:contents}
+.container{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-70px;z-index:50;background:var(--forest);color:var(--ivory);padding:12px 18px;border-radius:8px}
+.skip:focus{top:12px;color:var(--ivory)}
+h1,h2,h3{margin:0 0 .6em;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:64ch}
+ul{margin:0 0 1em;padding-left:1.3em}li{margin-bottom:.45em}
+/* Navigasi */
+.site-header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.35rem;font-weight:800;text-decoration:none;line-height:1.2}
+.brand small{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+.brand img{width:44px;height:44px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:12px 14px;font-size:1rem;font-weight:700;text-decoration:none;border-bottom:3px solid transparent}
+.nav-links a[aria-current=page]{border-color:var(--terra)}
+.menu-btn{display:none;min-height:48px;padding:0 20px;font:700 1rem Manrope,sans-serif;color:var(--ivory);background:var(--forest);border:0;border-radius:10px;cursor:pointer}
+@media(max-width:980px){.menu-btn{display:block}
+.nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 20px 16px;background:var(--white);border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex}.nav-links a{padding:16px 4px;font-size:1.1rem;border-bottom:1px solid var(--line)}
+.nav-links a[aria-current=page]{border-bottom-color:var(--terra)}}
+@media(max-width:480px){.brand small{display:none}}
+/* Tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-size:1.05rem;font-weight:700;text-decoration:none;color:var(--ivory);background:var(--forest);border:2px solid var(--forest);border-radius:10px}
+.btn:hover{color:var(--white);background:#0F2C25}
+.btn-light{color:var(--forest);background:var(--ivory);border-color:var(--ivory)}.btn-light:hover{color:var(--forest);background:var(--sage)}
+.btn-line{color:inherit;background:transparent;border-color:currentColor}.btn-line:hover{color:inherit;background:rgba(255,255,255,.14)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+/* Beranda: hero */
+.hero{padding:56px 0 96px;color:var(--forest);background:var(--ivory)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero p{font-size:1.2rem}
+@media(max-width:860px){.hero{padding:40px 0 84px}.hero-grid{grid-template-columns:1fr;gap:32px}}
+/* Gambar */
+.media{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;background:var(--sage);border-radius:var(--r)}
+.media img{width:100%;height:100%;object-fit:cover}
+.media.ph{padding:16px;text-align:center;font-weight:700;color:var(--forest)}.media.ph::after{content:attr(data-label)}
+/* Kepala halaman dalam */
+.page-head{position:relative;padding:56px 0 96px;background:var(--sage)}
+.page-head p{margin:0;font-size:1.2rem}
+.crumb{margin-bottom:18px;font-size:1rem;color:var(--muted)}.crumb a{color:inherit}
+/* Bagian */
+.section{padding:80px 0}.section-white{background:var(--white)}.section-sage{background:var(--sage)}
+.section-head{margin-bottom:36px}
+.section-head::after{content:"";display:block;width:56px;height:4px;margin-top:18px;background:var(--terra);border-radius:2px}
+@media(max-width:700px){.section{padding:52px 0}}
+.grid{display:grid;gap:24px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
+/* Kartu dan panel */
+.card{display:flex;flex-direction:column;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+.section-white .card{background:var(--ivory)}
+.card .media{border-radius:0}
+.card-body{display:flex;flex-direction:column;flex:1;padding:24px}
+.card-body p:last-child,.panel p:last-child{margin-bottom:0}
+.card-link{margin-top:auto;padding-top:8px;font-weight:700}
+.tag{align-self:flex-start;margin-bottom:12px;padding:4px 12px;font-size:.95rem;font-weight:700;background:var(--sage);border-radius:99px}
+.label{margin-bottom:.2em;font-weight:800}
+.panel{padding:28px;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+.note{margin-top:32px;padding:20px 24px;background:var(--white);border:1px solid var(--line);border-left:6px solid var(--terra);border-radius:10px}
+.note p{margin:0;max-width:none}
+.alert{margin-top:40px;overflow:hidden;background:var(--white);border:3px solid var(--terra);border-radius:var(--r);box-shadow:var(--shadow)}
+.alert h2{margin:0;padding:18px 28px;font-size:1.6rem;color:var(--white);background:var(--terra)}
+.alert-body{padding:24px 28px}.alert p{max-width:none}.alert-body p:last-child{margin:0}
+/* Pencarian, daftar cek, sumber */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.toolbar input,.toolbar select{min-height:52px;padding:0 16px;font:500 1.05rem Manrope,sans-serif;color:var(--forest);background:var(--white);border:2px solid var(--forest);border-radius:10px}
+.toolbar input{flex:1 1 280px}
+.count{margin-bottom:20px;font-weight:700}
+.check-row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check-row input{flex:none;width:28px;height:28px;margin-top:2px;accent-color:var(--forest)}
+.progress{height:14px;margin:14px 0 6px;overflow:hidden;background:var(--sage);border-radius:99px}
+.progress span{display:block;width:0;height:100%;background:var(--forest)}
+.sources{margin:0;padding:0;list-style:none}
+.sources li{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.sources a{font-weight:800}.sources .desc{display:block}
+/* Footer */
+.site-footer{padding:56px 0 28px;color:var(--ivory);background:var(--forest)}
+.site-footer a{color:var(--ivory)}.site-footer .brand small{color:var(--sage)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.foot-grid h2{margin-bottom:.8em;font-size:1.1rem}.foot-grid p{margin-top:16px}
+.foot-grid .links a{display:block;padding:6px 0}
+.foot-bottom{margin-top:36px;padding-top:20px;font-size:1rem;border-top:1px solid rgba(251,248,241,.3)}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+.to-top{position:fixed;right:20px;bottom:20px;display:none;min-width:52px;min-height:52px;padding:0 18px;font:700 1rem Manrope,sans-serif;color:var(--ivory);background:var(--forest);border:2px solid var(--ivory);border-radius:99px;cursor:pointer}
+.to-top.show{display:block}
+/* Penyempurnaan mengikuti referensi desain */
+.card,.panel{box-shadow:var(--shadow)}
+.btn-accent{font-size:1.2rem;font-weight:800;color:var(--white);background:var(--terra);border-color:var(--terra)}
+.btn-accent:hover{color:var(--white);background:#B35D41;border-color:#B35D41}
+.hero .media{aspect-ratio:1/1;border-radius:28px;box-shadow:var(--shadow)}
+@media(max-width:860px){.hero .media{aspect-ratio:4/3}}
+.page-head::after,.sage-wave::before{content:"";position:absolute;left:0;right:0;height:60px;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none}
+.page-head::after{bottom:-1px;background-image:var(--wave-ivory)}
+.sage-wave{position:relative}.sage-wave::before{top:-59px;background-image:var(--wave-sage)}
+@media(min-width:861px){.split.rev>:first-child{order:2}}
+.section-tight{padding-top:24px}
+.fact{padding:28px;font-size:1.3rem;font-weight:800;line-height:1.5;background:var(--sage);border-radius:var(--r)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:56px}
+.tile{padding:22px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.tile svg{width:36px;height:36px;margin-bottom:10px;fill:none;stroke:var(--forest);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{margin-bottom:.2em;font-size:1.15rem}.tile p{margin:0;font-size:1rem}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}}
+#careChecklist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:760px){#careChecklist{grid-template-columns:1fr}}
+.illus{padding:28px;background:var(--sage);border-radius:var(--r);box-shadow:var(--shadow)}.illus svg{width:100%;height:auto}

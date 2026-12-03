@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173F35">
+<meta name="description" content="Kenali ciri dan kebutuhan perawatan beberapa jenis kucing.">
+<title>Jenis Kucing — CADEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+</head>
+<body data-page="breeds.html">
+<div id="site-header"></div>
+<main id="main">
+<section class="page-head"><div class="container">
+<nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a> / Jenis Kucing</nav>
+<h1>Jenis kucing</h1>
+<p>Pelajari ciri umum dan kebutuhan beberapa jenis kucing. Setiap kucing tetap punya karakter yang bisa berbeda.</p>
+</div></section>
+<section class="section"><div class="container">
+<div class="toolbar">
+<input id="breedSearch" type="search" placeholder="Cari nama jenis kucing" aria-label="Cari jenis kucing">
+<select id="breedFilter" aria-label="Saring menurut jenis bulu"><option value="all">Semua jenis bulu</option><option value="short">Bulu pendek</option><option value="long">Bulu panjang</option><option value="special">Karakteristik khusus</option></select>
+</div>
+<p class="count" id="breedCount" aria-live="polite"></p>
+<div class="grid g3" id="breedGrid"></div>
+<div class="note"><p><strong>Catatan penting:</strong> Jenis tidak menentukan seluruh kepribadian kucing. Pertimbangkan kesehatan, lingkungan, waktu, dan kemampuan merawat sebelum memutuskan memelihara kucing.</p></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
