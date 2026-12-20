@@ -3,19 +3,32 @@
   var NAV = [['index.html','Beranda'],['breeds.html','Jenis Kucing'],['health.html','Kesehatan'],['care.html','Perawatan'],['station.html','Stasiun CADEER'],['about.html','Tentang']];
   var D = window.CADEER_DATA, page = document.body.getAttribute('data-page');
   var $ = function (s) { return document.querySelector(s); };
-  var brand = '<a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="44" height="44"><span>CADEER<small>Care and Welfare for Every Cat</small></span></a>';
+  var brand = '<a class="brand" href="index.html"><img src="assets/images/mascot-cadeer.webp" alt="Maskot kucing CADEER" width="52" height="52"><span>CADEER<small>Cat Feeder</small></span></a>';
   var links = NAV.map(function (n) {
     return '<a href="' + n[0] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
   }).join('');
 
   /* Header dan footer dipakai bersama oleh semua halaman */
   $('#site-header').innerHTML = '<a class="skip" href="#main">Langsung ke isi halaman</a><header class="site-header"><div class="container nav">' + brand +
-    '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav class="nav-links" id="menu" aria-label="Menu utama">' + links + '</nav></div></header>';
+    '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav class="nav-links" id="menu" aria-label="Menu utama">' + links + '</nav><label class="theme-control"><span>Tampilan</span><select id="themeSelect" aria-label="Pilih mode tampilan"><option value="cerah">Cerah</option><option value="gelap">Gelap</option><option value="seimbang">Seimbang</option></select></label></div></header>';
   $('#site-footer').innerHTML = '<footer class="site-footer"><div class="container"><div class="foot-grid"><div>' + brand +
     '<p>Website edukasi tentang kesejahteraan kucing. Informasi bersifat umum dan tidak menggantikan pemeriksaan dokter hewan.</p></div>' +
     '<div class="links"><h2>Halaman</h2>' + links + '</div><div class="links"><h2>Lebih lanjut</h2><a href="care.html#daftar-cek">Daftar cek perawatan</a><a href="about.html#sumber">Sumber informasi</a></div></div>' +
     '<div class="foot-bottom">© ' + new Date().getFullYear() + ' CADEER. Seluruh hak cipta dilindungi.</div></div></footer>' +
     '<button class="to-top" type="button" aria-label="Kembali ke atas halaman">↑ Atas</button>';
+
+  /* Pengubah mode tampilan: pilihan disimpan di perangkat pengunjung */
+  var themeSelect = $('#themeSelect');
+  var savedTheme = 'cerah';
+  try { savedTheme = localStorage.getItem('cadeer-theme') || 'cerah'; } catch (e) {}
+  if (['cerah', 'gelap', 'seimbang'].indexOf(savedTheme) < 0) savedTheme = 'cerah';
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeSelect.value = theme;
+    try { localStorage.setItem('cadeer-theme', theme); } catch (e) {}
+  }
+  applyTheme(savedTheme);
+  themeSelect.addEventListener('change', function () { applyTheme(themeSelect.value); });
 
   /* Menu ponsel */
   var btn = $('.menu-btn'), menu = $('#menu');
